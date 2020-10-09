@@ -31,7 +31,9 @@ C:\Users\用户名\AppData\Local\Plex Media Server\Plug-ins
 # 安装
 - 直接扔到插件目录下 等一会就会在plex插件里面看到你安装的插件了
 
-- 使用webtools工具 在线安装
+- 使用webtools工具
+
+
 [![](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80-github-%23999)](https://github.com/ukdtom/WebTools.bundle )
 
 # 删除
