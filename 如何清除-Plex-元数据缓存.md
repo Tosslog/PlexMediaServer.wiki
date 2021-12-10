@@ -19,7 +19,7 @@ Plex Dance是一套完整的操作流程让Plex完全清除库中元数据的缓
 - 3、双清（设置-故障排除-优化数据库及清理软件包）
 - 4、停止plex服务
 - 5、找到tmdb或者tvdb的缓存文件夹
-## 以windows为例
+## 以Windows为例
 ```
 TVDB：
 C:\Users\你的用户名\AppData\Local\Plex Media Server\Plug-in Support\Caches\com.plexapp.agents.thetvdb
