@@ -1,9 +1,10 @@
-- *True for transcoding*
+- Trigger server transcoding: yellow is trigger
  
-| 平台 | 应用 | 字幕固化状态 | ass | srt | pgs |
-| - | - | - | - | - | - |
-| windows | web borwser | auto | <span color="green"><b>False</b></span> | <span color="green"><b>False</b></span> | <span color="red"><b>True</b></span> |
-| windows | plex app | auto | <span color="green"><b>False</b></span> | <span color="green"><b>False</b></span> | <span color="green"><b>False</b></span> |
-| ios | plex app | auto | <span color="green"><b>False</b></span> | <span color="green"><b>False</b></span> | <span color="green"><b>False</b></span> |
-| android | plex app | auto | <span color="red"><b>True</b></span> | <span color="green"><b>False</b></span> | <span color="green"><b>False</b></span> |
+| platform     | Subtitle curing status | Trigger server transcoding |
+| ------- | ------------ | -------------- |
+| windows | auto         | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| windows | auto         | ![](https://img.shields.io/badge/WebBrowser-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-pgs-FDD017?logo=plex&style=flat-square) |
+| ios     | auto         | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| android | auto         | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+
 
