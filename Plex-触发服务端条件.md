@@ -1,7 +1,7 @@
 # 字幕
-- Trigger server transcoding: yellow is trigger
+- 黄色标识会触发转码
  
-| platform     | Subtitle curing status | Trigger server transcoding |
+| 平台     | 固化字幕 | 触发服务端转码 |
 | ------- | ------------ | -------------- |
 | windows | auto         | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 | windows | auto         | ![](https://img.shields.io/badge/WebBrowser-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-pgs-FDD017?logo=plex&style=flat-square) |
