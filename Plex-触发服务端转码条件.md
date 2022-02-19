@@ -9,8 +9,10 @@
 | android | 自动         | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 
 # 硬件
-- 设备性能不足或硬件不支持，会触发服务端转码。
-## 视频
+- 触发条件：常见情况下拥有 英特尔 7代 以下的 CPU 不支持更新的编码类型造成无法解码，这通常体现在使用了7代CPU 进行 H265、AV-1解码将会失败
+- 解决方案更换本地客户端能够支持解码的设备或CPU
+
+# 视频编码
 - 触发条件：本地客户端设备不支持当前解码 
 - 常见编码格式包括但不限于下列格式
 
@@ -23,7 +25,7 @@
 ```
 - 更换本地客户端能够支持解码的设备或CPU
 ```
-## 音频
+# 音频编码
 
 - 触发条件：本地客户端设备对音频解码不支持
 - 常见音频包括但不限于下列格式
