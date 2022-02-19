@@ -11,7 +11,14 @@
 # 硬件
 - 设备性能不足或硬件不支持，会触发服务端转码。
 ## 视频
-- 触发条件：本地客户端设备不支持当前解码 如：H265,HEVC等原因
+- 触发条件：本地客户端设备不支持当前解码 
+- 常见编码格式包括但不限于下列格式
+
+![](https://img.shields.io/badge/AV-1-44cc11?style=flat-square) 
+![](https://img.shields.io/badge/VP-9-44cc11?style=flat-square) 
+![](https://img.shields.io/badge/MPEG-AVC/H.264-44cc11?style=flat-square) 
+![](https://img.shields.io/badge/MPEG-HEVC/H.265-44cc11?style=flat-square) 
+
 - 解决方案：
 ```
 - 更换本地客户端能够支持解码的设备或CPU
@@ -20,8 +27,11 @@
 
 - 触发条件：本地客户端设备对音频解码不支持
 - 常见音频包括但不限于下列格式
+音频格式一
 
-![](https://img.shields.io/badge/MPGE-ACC-018bdd?style=flat-square) 
+![](https://img.shields.io/badge/AV1/VP9-Opus-018bdd?style=flat-square) 
+![](https://img.shields.io/badge/MPEG-ACC-018bdd?style=flat-square) 
+
 ![](https://img.shields.io/badge/Digital-AC3-018bdd?logo=dolby&style=flat-square) 
 ![](https://img.shields.io/badge/DigitalDigitalPlus-AC3-018bdd?logo=dolby&style=flat-square) 
 ![](https://img.shields.io/badge/DigitalEX-EAC3-018bdd?logo=dolby&style=flat-square) 
@@ -37,5 +47,4 @@
 - 增加前级解码器DAC等，需要注意的是设备要支持你要播放的音频格式例如上面所述
 - Windows下如果确认声卡支持当前播放格式尝试更新声卡驱动或者安装相关程序如 Dobly-Atmos等等
 ```
-
 
