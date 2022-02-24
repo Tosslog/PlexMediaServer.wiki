@@ -13,7 +13,7 @@
 | ios     | 自动         | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 | android | 自动         | ![](https://img.shields.io/badge/App-ass%E2%89%8850%25-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 ```
-- android ass字幕问题 可设置固化字幕为图像 可串流但仅兼容部分样式
+- android ass 字幕问题，可设置固化字幕为图像，即可串流但仅兼容部分样式。
 ```
 # 硬件
 - 触发条件：常见情况下拥有 英特尔 7代 以下的 CPU 不支持更新的编码类型造成无法解码，这通常体现在使用了7代CPU 进行 H265、AV-1解码将会失败
