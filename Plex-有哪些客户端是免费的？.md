@@ -1,7 +1,7 @@
 # 免费的客户端
 - Kodi + Plex 插件方式
 
-- Android TV
+- Android & Apple (TV)
 
 - Windows
 
