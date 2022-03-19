@@ -5,4 +5,8 @@
 
 - Windows
 
+- XBox
+
+- PlayStation (只有美区有Plex APP)
+
 # 其余客户端均收费
