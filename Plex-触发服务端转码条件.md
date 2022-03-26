@@ -7,19 +7,20 @@
 - 黄色标识会触发转码
 - 测试结果会因环境版本更新而发生改变，因此下列结果意味着随时会发生变化且我们不会即使响应更新下列结果。
 - 下列数据均是爱好者自行测试，并非官方或权威测试，以下结果不具备官方和权威性仅供参考。
-- 下列结果最后测试日期：2022.03.26
  
-| 平台     | 固化字幕 | 触发服务端转码 |
-| ------- | ------------ | -------------- |
-| Windows | 自动         | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
-| Windows | 自动         | ![](https://img.shields.io/badge/WebBrowser-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-pgs-FDD017?logo=plex&style=flat-square) |
-| IOS     | 自动         | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
-| Android | 自动         | ![](https://img.shields.io/badge/App-ass%E2%89%8850%25-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
-| Playstation 5| 自动         | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
-| Xbox Series S/X | 自动         | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| 平台     | 版本  | 固化字幕 | 测试日期 | 触发服务端转码 |
+| ------- | ------------ | -------------- | -------------- | -------------- | 
+| Windows | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| Windows | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/WebBrowser-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-pgs-FDD017?logo=plex&style=flat-square) |
+| IOS     | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| Android | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass%E2%89%8850%25-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| Playstation 5 | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
+| Xbox Series S/X | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 ```
-- android ass 字幕问题，可设置固化字幕为图像，即可串流但仅兼容部分样式。
+- 某些平台遇到 ass 字幕问题如Android，可设置固化字幕为图像，即可串流但仅兼容部分样式。
+- 某些平台遇到 pgs 字幕问题如Windows-WebBrowser，可设置固化字幕始终，即可串流。
 ```
+- **根据上述信息简之当遇到字幕触发转码时，临时解决方案就是调整固化字幕设置为图像或者始终。**
 # 硬件
 - 触发条件：常见情况下拥有 英特尔 7代 以下的 CPU 不支持更新的编码类型造成无法解码，这通常体现在使用了7代CPU 进行 H265、AV-1解码将会失败
 - 解决方案更换本地客户端能够支持解码的设备或CPU
