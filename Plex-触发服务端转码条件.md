@@ -11,14 +11,15 @@
 | 平台     | 版本  | 固化字幕 | 测试日期 | 触发服务端转码 |
 | ------- | ------------ | -------------- | -------------- | -------------- | 
 | Windows | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
-| Windows | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/WebBrowser-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-pgs-FDD017?logo=plex&style=flat-square) |
+| Windows | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/WebBrowser-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/WebBrowser-pgs-FDD017?logo=plex&style=flat-square) |
 | IOS     | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 | Android | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass%E2%89%8850%25-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 | Playstation 5 | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 | Xbox Series S/X | * | 自动         | 2022-03-26 | ![](https://img.shields.io/badge/App-ass-FDD017?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-srt-44cc11?logo=plex&style=flat-square) ![](https://img.shields.io/badge/App-pgs-44cc11?logo=plex&style=flat-square) |
 ```
-- 某些平台遇到 ass 字幕问题如Android，可设置固化字幕为图像，即可串流但仅兼容部分样式。
-- 某些平台遇到 pgs 字幕问题如Windows-WebBrowser，可设置固化字幕始终，即可串流。
+- 某些平台遇到 ass 字幕问题如Android，可设置固化字幕为*图像*，即可串流但仅兼容部分样式。
+- 某些平台遇到 ass 字幕问题如Windows-WebBrowser，可设置固化字幕*图像*，即可串流。
+- 某些平台遇到 pgs 字幕问题如Windows-WebBrowser，可设置固化字幕*始终*，即可串流。
 ```
 - **根据上述信息简之当遇到字幕触发转码时，临时解决方案就是调整固化字幕设置为图像或者始终。**
 # 硬件
