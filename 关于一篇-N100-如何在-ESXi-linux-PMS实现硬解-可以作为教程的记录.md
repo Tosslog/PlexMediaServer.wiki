@@ -17,18 +17,19 @@
 - Part 1.1 ESXi 的N100核显直通
 - Part 1.2 虚拟机PCI设置
 
+***
+
 - Part 2.1 Debian12 安装 英特尔N100核显驱动
 - Part 2.2 Debian12 中安装 PMS 服务
+
+***
 
 - Part 3.1 配置群晖 NFS 服务
 - Part 3.2 配置群晖 NFS 文件夹权限与角色映射
 
+***
+
 - Part 4 Debian12 挂载群晖 NFS 路径
-
-## 参考资料
-[Install-Plex-Media-Server-on-Debian-12-11-or-10-via-APT](https://www.linuxcapable.com/how-to-install-plex-media-server-on-debian-linux/#Install-Plex-Media-Server-on-Debian-12-11-or-10-via-APT)
-
-[群辉挂载linux nfs](http://www.taodudu.cc/news/show-1036478.html?action=onClick)
 
 ## Part 1.1 ESXi 的N100核显直通
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.1-ESXI-%E9%85%8D%E7%BD%AE%E7%9B%B4%E9%80%9A.png?raw=true)
@@ -130,10 +131,10 @@ sudo systemctl restart plexmediaserver
 ## Part 3.2 配置群晖 NFS 文件夹权限与角色映射
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P3.1-%E7%BE%A4%E6%99%96-NFS%E6%9C%8D%E5%8A%A1%E9%85%8D%E7%BD%AE-2.png?raw=true)
 
-**[参考文献:](http://www.taodudu.cc/news/show-1036478.html?action=onClick)**
+参考文献:[http://www.taodudu.cc/news/show-1036478.html?action=onClick](http://www.taodudu.cc/news/show-1036478.html?action=onClick)
 
 
-### Part 4 Debian12 挂载群晖 NFS 路径
+## Part 4 Debian12 挂载群晖 NFS 路径
 - 回到跟目录 开始操作
 - 尽量不要写中文，以后会有坑！以后会有坑！以后会有坑！非要用中文需要加英文双引号""如 /mnt/"测试" 尽可能的不要这样做 以后会有坑！以后会有坑！以后会有坑！
 ```
