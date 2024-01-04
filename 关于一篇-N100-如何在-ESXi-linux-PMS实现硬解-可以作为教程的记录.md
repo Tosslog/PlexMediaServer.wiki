@@ -113,17 +113,39 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 
 - 如果服务未处于活动状态，请使用以下命令启动 Plex Media Server：
 ```
-sudo systemctl start plexmediaserver
+# sudo systemctl start plexmediaserver
 ```
 - 要确保 Plex Media Server 在系统启动时自动启动，请使用以下命令启用该服务：
 ```
-sudo systemctl enable plexmediaserver
+# sudo systemctl enable plexmediaserver
 ```
 - 如果出于任何原因需要重新启动 Plex Media Server 服务，请使用以下命令：
 ```
-sudo systemctl restart plexmediaserver
+# sudo systemctl restart plexmediaserver
 ```
 
+### 在 Debian 上更新 Plex 媒体服务器
+- 使您的 Plex 媒体服务器保持最新状态，以确保您拥有最新功能、错误修复和安全补丁。
+- 若要检查更新，请运行以下命令：
+```
+# sudo apt update
+```
+
+### 如果有可用的更新，请使用以下命令更新 Plex Media Server：upgrade
+```
+# sudo apt upgrade plexmediaserver
+```
+或者一次更新所有软件包以及 Plex Media Server：
+```
+# sudo apt upgrade
+```
+
+### 从 Debian 中删除 Plex 媒体服务器
+- 如果您不再希望使用 Plex 并希望将其从 Debian 系统中删除，请按照以下步骤操作。
+- 执行以下命令以从系统中删除 Plex Media Server：
+```
+# sudo apt remove plexmediaserver
+```
 
 ## Part 3.1 配置群晖 NFS 服务
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P3.1-%E7%BE%A4%E6%99%96-NFS%E6%9C%8D%E5%8A%A1%E9%85%8D%E7%BD%AE-1.png?raw=true)
