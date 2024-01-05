@@ -174,15 +174,14 @@ systemctl disable plexmediaserver
 ```
 # df -h
 ```
-## 目前遇到的问题
-### 可解决的问题
-1. 服务器开机启动PMS 无法加载核显驱动 
+# 目前遇到的问题
+## 服务器开机启动PMS 无法加载核显驱动 
 - 问题分析：可能是因为启动主机时在核显驱动未加载完成PMS服务已经开始启动导致没有识别到核显驱动。
-- 解决方案一：重启PMS服务
+### 解决方案一：重启PMS服务
 ```
 # systemctl restart plexmediaserver
 ```
-- 解决方案二：延迟启动PMS服务
+### 解决方案二：延迟启动PMS服务 有待改进
 1. 停止自动启动PMS服务
 ```
 systemctl disable plexmediaserver
