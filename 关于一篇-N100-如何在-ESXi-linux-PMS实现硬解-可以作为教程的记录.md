@@ -7,7 +7,7 @@
 为什么用 linux？因为windows 我试过了没成功 而且windows 自身就要吃掉一大部分硬件资源
 ```
 
-## 教程分为多个部分 
+## 教程分为多个部分 文章末尾会有目前遇到的问题汇总。
 ```
 1. 部分章节会有小节不在追述。
 2. 部分章节中会出现环环相扣的情况 如某些配置需要再之前的环境配置完毕后
@@ -158,7 +158,7 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 
 ## Part 4 Debian12 挂载群晖 NFS 路径
 - 回到跟目录 开始操作
-- 尽量不要写中文，以后会有坑！以后会有坑！以后会有坑！非要用中文需要加英文双引号""如 /mnt/"测试" 尽可能的不要这样做 以后会有坑！以后会有坑！以后会有坑！
+- 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 /mnt/"xxx xxx"/xxx
 ```
 # cd / 
 # cd mnt
@@ -170,4 +170,14 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 ```
 # df -h
 ```
+## 目前遇到的问题
+### 可解决的问题
+1. 服务器开机启动PMS 无法加载核显驱动 
+- 问题分析：可能是因为启动主机时在核显驱动未加载完成PMS服务已经开始启动导致没有识别到核显驱动。
+- 解决方案需要手动重启PMS服务或者延迟启动PMS服务
+```
+重启PMS服务
+# systemctl restart plexmediaserver
+```
+
 
