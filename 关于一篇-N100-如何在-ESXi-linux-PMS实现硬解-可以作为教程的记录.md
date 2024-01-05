@@ -119,6 +119,10 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 ```
 # sudo systemctl enable plexmediaserver
 ```
+- 取消 Plex Media Server 在系统启动时自动启动，请使用以下命令启用该服务：
+```
+systemctl disable plexmediaserver
+```
 - 如果出于任何原因需要重新启动 Plex Media Server 服务，请使用以下命令：
 ```
 # sudo systemctl restart plexmediaserver
@@ -174,10 +178,60 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 ### 可解决的问题
 1. 服务器开机启动PMS 无法加载核显驱动 
 - 问题分析：可能是因为启动主机时在核显驱动未加载完成PMS服务已经开始启动导致没有识别到核显驱动。
-- 解决方案需要手动重启PMS服务或者延迟启动PMS服务
+- 解决方案一：重启PMS服务
 ```
-重启PMS服务
 # systemctl restart plexmediaserver
 ```
+- 解决方案二：延迟启动PMS服务
+1. 停止自动启动PMS服务
+```
+systemctl disable plexmediaserver
+```
+2. 在你方便找到的路径创建脚本
+```
+# vim pms_sleep_start.sh
+```
+3. 键入下面所有内容并保存shift+z+z 内容包含#
+```
+#!/bin/sh
+sleep 180
+systemctl start plexmediaserver
+```
+4. 赋予执行权限
+```
+# chmod +x pms_sleep_start.sh
+```
+5. 创建/etc/rc.local
+```
+# vim /etc/rc.local
+```
+6. 键入下面所有内容并保存shift+z+z 内容包含#
+```
+#!/bin/sh -e
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
+
+nohup pms_sleep_start.sh &
+
+exit 0
+```
+7. 赋予权限
+```
+# chmod a+x /etc/rc.local
+```
+8. 重启rc.local服务
+```
+# systemctl restart rc.local
+```
+
 
 
