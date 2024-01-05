@@ -166,4 +166,8 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 # mount -t nfs 192.168.x.x:/volume1/Media/xxx /mnt/diskname
 ```
 - /volume1/Media/xxx 是群晖的路径 具体可以在群晖中你想要共享的文件夹右键属性可以看到
+- 查看挂载结果
+```
+# df -h
+```
 
