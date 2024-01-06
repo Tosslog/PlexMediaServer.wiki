@@ -47,8 +47,7 @@
 
 ## Part 2.1 Debian12 安装 英特尔N100核显驱动
 ```
-# apt-get update
-# apt-get install intel-gpu-tools -y
+# apt-get update && apt-get install intel-gpu-tools -y
 ```
 ### 检查GPU运行状态
 ```
