@@ -19,8 +19,9 @@
 
 ***
 
-- Part 2.1 Debian12 安装 英特尔N100核显驱动
-- Part 2.2 Debian12 中安装 PMS 服务
+- Part 2.1 Debian12 英特尔N100核显配置
+- Part 2.2 Debian12 安装
+- Part 2.3 Debian12 中安装 PMS 服务
 
 ***
 
@@ -34,10 +35,29 @@
 ## Part 1.1 ESXi 的N100核显直通
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.1-ESXI-%E9%85%8D%E7%BD%AE%E7%9B%B4%E9%80%9A.png?raw=true)
 
+### 直通核显再重启ESXI后仍提示需要直通的解决办法
+- ssh 进入 ESXi 输入一条命令（须注意英文的大小写和空格）后重启重新直通一次核显即可
+```
+esxcli system settings kernel set -s vga -v FALSE
+```
+
+
 ## Part 1.2 虚拟机PCI设置
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-1.png?raw=true)
 
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-2.png?raw=true)
+
+![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-6.png?raw=true)
+
+![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-7.png?raw=true)
+
+- 添加高级参数
+```
+#代表告诉机器不是虚拟机是物理机
+hypervisor.cpuid.v0=FALSE 
+```
+
+![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-9.png?raw=true)
 
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-3.png?raw=true)
 
@@ -45,11 +65,57 @@
 
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P1.2-ESXI-%E9%85%8D%E7%BD%AE%E8%99%9A%E6%8B%9F%E6%9C%BA-5.png?raw=true)
 
-## Part 2.1 Debian12 安装 英特尔N100核显驱动
+
+## Part 2.1 Debian12 英特尔N100核显配置
+- 查看核显是否被驱动
+- 如果开着虚拟显卡 card0就是虚拟显卡 card1 是CPU核显
+```
+# ls -l /dev/dri
+
+drwxr-xr-x 2 root root        120  1月 6日 14:14 by-path
+crw-rw---- 1 root video  226,   0  1月 6日 14:14 card0  
+crw-rw---- 1 root video  226,   1  1月 6日 14:14 card1
+crw-rw---- 1 root render 226, 128  1月 6日 14:14 renderD128
+crw-rw---- 1 root render 226, 129  1月 6日 14:14 renderD129
+```
+- 开启低功耗解码
+```
+# vim /etc/default/grub
+```
+- 在最后一行输入下面内容
+```
+GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on i915.enable_guc=3 quiet"
+```
+- 重启虚拟机
+```
+systemctl reboot
+```
+
+### 检查GPU运行状态
+- 安装工具 运行脚本后 至少要看到下列内容 否则基本安装不成功
 ```
 # apt-get update && apt-get install intel-gpu-tools -y
+
+正在设置 libpixman-1-0:amd64 (0.42.2-1) ...
+正在设置 libpciaccess0:amd64 (0.17-2) ...
+正在设置 libdw1:amd64 (0.188-2.1) ...
+正在设置 libdrm-nouveau2:amd64 (2.4.114-1+b1) ...
+正在设置 libxrender1:amd64 (1:0.9.10-1.1) ...
+正在设置 libxcb-render0:amd64 (1.15-1) ...
+正在设置 libxcb-shm0:amd64 (1.15-1) ...
+正在设置 libunwind8:amd64 (1.6.2-3) ...
+正在设置 libxv1:amd64 (2:1.0.11-1.1) ...
+正在设置 fonts-dejavu-core (2.37-6) ...
+正在设置 libdrm-amdgpu1:amd64 (2.4.114-1+b1) ...
+正在设置 fontconfig-config (2.14.1-4) ...
+正在设置 libfontconfig1:amd64 (2.14.1-4) ...
+正在设置 libcairo2:amd64 (1.16.0-7) ...
+正在设置 intel-gpu-tools (1.27.1-1) ...
+正在处理用于 man-db (2.11.2-2) 的触发器 ...
+正在处理用于 libc-bin (2.36-9+deb12u3) 的触发器 ...
 ```
-### 检查GPU运行状态
+
+- 查看运行状态 出现下列信息表示安装成功
 ```
 # intel_gpu_top
 
@@ -65,46 +131,29 @@ intel-gpu-top: Intel Alderlake_n (Gen12) @ /dev/dri/card1 -    0/   0 MHz; 100% 
 ## Part 2.2 Debian12 中安装 PMS 服务
 参考文献(国外站):[Install-Plex-Media-Server-on-Debian-12-11-or-10-via-APT](https://www.linuxcapable.com/how-to-install-plex-media-server-on-debian-linux/#Install-Plex-Media-Server-on-Debian-12-11-or-10-via-APT)
 - 在这里我将直接摘录原文中我所使用过的命令，有其他需求的请自行前往原文参考。
-- 下面原文中都配有 sudo 如果你已经在 root用户下操作 请删除所有的 sudo 关键字
 
-### 第 1 步：在安装 Plex 之前更新 Debian 系统
-- 首先更新您的 Debian 系统，以确保安装过程顺利进行。这可确保所有现有软件包都是最新的：
-```
-# sudo apt update && sudo apt upgrade
-```
-
-### 第 2 步：为 Plex 安装初始必需的软件包
+### 第 1 步：为 Plex 安装初始必需的软件包
 - Plex 安装需要一些额外的软件包。通过运行以下命令来安装它们：
 - 这些软件包将提供用于处理 Plex 存储库的工具，包括安全连接和 GPG 密钥管理。
 ```
-# sudo apt install dirmngr ca-certificates software-properties-common apt-transport-https curl -y
+# apt update && apt upgrade && apt install dirmngr ca-certificates software-properties-common apt-transport-https curl -y
 ```
 
-### 第 3 步：在 Debian 上导入 Plex APT 存储库
+### 第 2 步：在 Debian 上导入 Plex APT 存储库
 - 将 Plex 存储库添加到您的 Debian 系统，以从官方源代码安装 Plex。这可确保您使用 APT 软件包管理器直接从官方存储库安装和更新软件。
 - 首先，打开终端并使用以下命令导入 Plex GPG 密钥：
 - 此命令下载 Plex GPG 密钥，该密钥用于验证存储库中软件包的真实性。
-```
-# curl -fsSL https://downloads.plex.tv/plex-keys/PlexSign.key | gpg --dearmor | sudo tee /usr/share/keyrings/plex.gpg > /dev/null
-```
-
-- 接下来，将 Plex 存储库添加到您的系统中：
+- 将 Plex 存储库添加到您的系统中：
 此命令在目录中创建一个新文件，其中包含有关 Plex 存储库的必要信息。sources.list.d
 ```
-echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/repo/deb public main" | sudo tee /etc/apt/sources.list.d/plexmediaserver.list
+# curl -fsSL https://downloads.plex.tv/plex-keys/PlexSign.key | gpg --dearmor | tee /usr/share/keyrings/plex.gpg > /dev/null && echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/repo/deb public main" | tee /etc/apt/sources.list.d/plexmediaserver.list
 ```
 
-### 第 4 步：在 Debian 上通过 APT 命令安装 Plex 媒体服务器
-- 在安装 Plex 之前，请更新您的软件包索引以包含新添加的 Plex 存储库：
-```
-# sudo apt update
-```
+### 第 3 步：在 Debian 上通过 APT 命令安装 Plex 媒体服务器
 - 现在您可以使用以下命令在 Debian 上安装 Plex Media Server：
 ```
-# sudo apt install plexmediaserver
-```
+# apt update && apt upgrade && apt install plexmediaserver
 
-```
 在安装过程中，您可能会看到一个提示，询问您是否要将导入的存储库列表替换为 Plex。
 
 键入“N”继续安装，因为您不想替换导入的存储库列表。这是因为正确的 GPG 签名密钥已经到位。
@@ -112,42 +161,37 @@ echo "deb [signed-by=/usr/share/keyrings/plex.gpg] https://downloads.plex.tv/rep
 
 - 如果服务未处于活动状态，请使用以下命令启动 Plex Media Server：
 ```
-# sudo systemctl start plexmediaserver
+# systemctl start plexmediaserver
+```
+- 如果停止服务，请使用以下命令启动 Plex Media Server：
+```
+# systemctl stop plexmediaserver
 ```
 - 要确保 Plex Media Server 在系统启动时自动启动，请使用以下命令启用该服务：
 ```
-# sudo systemctl enable plexmediaserver
+# systemctl enable plexmediaserver
 ```
 - 取消 Plex Media Server 在系统启动时自动启动，请使用以下命令启用该服务：
 ```
-systemctl disable plexmediaserver
+# systemctl disable plexmediaserver
 ```
 - 如果出于任何原因需要重新启动 Plex Media Server 服务，请使用以下命令：
 ```
-# sudo systemctl restart plexmediaserver
+# systemctl restart plexmediaserver
 ```
 
 ### 在 Debian 上更新 Plex 媒体服务器
 - 使您的 Plex 媒体服务器保持最新状态，以确保您拥有最新功能、错误修复和安全补丁。
 - 若要检查更新，请运行以下命令：
 ```
-# sudo apt update
-```
-
-### 如果有可用的更新，请使用以下命令更新 Plex Media Server：upgrade
-```
-# sudo apt upgrade plexmediaserver
-```
-或者一次更新所有软件包以及 Plex Media Server：
-```
-# sudo apt upgrade
+# apt update && apt upgrade plexmediaserver
 ```
 
 ### 从 Debian 中删除 Plex 媒体服务器
 - 如果您不再希望使用 Plex 并希望将其从 Debian 系统中删除，请按照以下步骤操作。
 - 执行以下命令以从系统中删除 Plex Media Server：
 ```
-# sudo apt remove plexmediaserver
+# apt remove plexmediaserver
 ```
 
 ## Part 3.1 配置群晖 NFS 服务
@@ -160,21 +204,37 @@ systemctl disable plexmediaserver
 
 
 ## Part 4 Debian12 挂载群晖 NFS 路径
-- 回到跟目录 开始操作
+- 安装nfs
+```
+# apt update && apt install nfs-common -y
+```
+- 创建挂载路径
 - 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 /mnt/"xxx xxx"/xxx
 ```
-# apt update
-# apt install nfs-common
-# cd / 
-# cd mnt
-# markdir diskname (diskname是你想使用的映射盘名字)
-# mount -t nfs 192.168.x.x:/volume1/Media/xxx /mnt/diskname
+# mkdir /mnt/diskname (diskname是你想使用的映射盘名字)
+```
+- 挂载硬盘
+```
+# mount -t nfs 192.168.x.x:/volume1/Media/电影/单片电影/s /mnt/diskname
+
+Created symlink /run/systemd/system/remote-fs.target.wants/rpc-statd.service → /lib/systemd/system/rpc-statd.service.
 ```
 - /volume1/Media/xxx 是群晖的路径 具体可以在群晖中你想要共享的文件夹右键属性可以看到
 - 查看挂载结果
 ```
 # df -h
+
+文件系统                                      大小  已用  可用 已用% 挂载点
+udev                                          1.9G     0  1.9G    0% /dev
+tmpfs                                         392M  612K  391M    1% /run
+/dev/sda2                                     195G  2.3G  183G    2% /
+tmpfs                                         2.0G  4.0K  2.0G    1% /dev/shm
+tmpfs                                         5.0M     0  5.0M    0% /run/lock
+/dev/sda1                                     511M  5.9M  506M    2% /boot/efi
+tmpfs                                         392M     0  392M    0% /run/user/1000
+192.168.2.100:/volume1/Media/电影/单片电影/s   11T   11T  449G   96% /mnt/test
 ```
+
 # 目前遇到的问题
 ## 服务器开机启动PMS 无法加载核显驱动 
 - 问题分析：可能是因为启动主机时在核显驱动未加载完成PMS服务已经开始启动导致没有识别到核显驱动。
@@ -182,56 +242,50 @@ systemctl disable plexmediaserver
 ```
 # systemctl restart plexmediaserver
 ```
-### 解决方案二：延迟启动PMS服务 有待改进
+### 解决方案二：延迟启动PMS服务
 1. 停止自动启动PMS服务
 ```
 systemctl disable plexmediaserver
 ```
-2. 在你方便找到的路径创建脚本
+2. 在创建脚本
 ```
-# vim pms_sleep_start.sh
-```
-3. 键入下面所有内容并保存shift+z+z 内容包含#
-```
-#!/bin/sh
-sleep 180
-systemctl start plexmediaserver
-```
-4. 赋予执行权限
-```
-# chmod +x pms_sleep_start.sh
-```
-5. 创建/etc/rc.local
-```
-# vim /etc/rc.local
-```
-6. 键入下面所有内容并保存shift+z+z 内容包含#
-```
-#!/bin/sh -e
-#
-# rc.local
-#
-# This script is executed at the end of each multiuser runlevel.
-# Make sure that the script will "exit 0" on success or any other
-# value on error.
-#
-# In order to enable or disable this script just change the execution
-# bits.
-#
-# By default this script does nothing.
+vim /etc/systemd/system/pms_sleep_start.service
 
-nohup pms_sleep_start.sh &
+```
+3. 填入下方内容
+```
+# Description是你自定义的服务描述，可以根据需求进行修改。
+# After指定服务应在哪个系统目标（target）之后启动，这里是network.target。
+# Type表示服务的类型，这里使用simple表示是一个简单的后台程序。
+# ExecStartPre使用sleep命令来引入延时，这里设置为10秒，你可以根据需要自行调整。
+# ExecStart是你想要延迟启动的命令，需替换为你自己的命令路径。
+# WantedBy指定服务所属的目标，这里设为multi-user.target，即多用户模式。
 
-exit 0
-```
-7. 赋予权限
-```
-# chmod a+x /etc/rc.local
-```
-8. 重启rc.local服务
-```
-# systemctl restart rc.local
-```
+[Unit]
+Description=Plex Media Service 延迟启动服务，作用防止无法加载核显
+After=network.target
 
+[Service]
+Type=simple
+ExecStartPre=/bin/sleep 10
+ExecStart=systemctl start plexmediaserver
 
-
+[Install]
+WantedBy=multi-user.target
+```
+4. 重新加载服务
+```
+systemctl daemon-reload
+```
+5. 设置开机启动服务
+```
+systemctl enable pms_sleep_start
+```
+6. 重启主机
+```
+systemctl reboot
+```
+7. 查看服务是否运行成功
+```
+journalctl -u pms_sleep_start
+```
