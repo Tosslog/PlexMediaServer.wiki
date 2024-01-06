@@ -20,8 +20,7 @@
 ***
 
 - Part 2.1 Debian12 英特尔N100核显配置
-- Part 2.2 Debian12 安装
-- Part 2.3 Debian12 中安装 PMS 服务
+- Part 2.2 Debian12 中安装 PMS 服务
 
 ***
 
