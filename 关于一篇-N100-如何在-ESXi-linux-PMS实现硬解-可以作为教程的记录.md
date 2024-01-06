@@ -164,6 +164,8 @@ systemctl disable plexmediaserver
 - 回到跟目录 开始操作
 - 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 /mnt/"xxx xxx"/xxx
 ```
+# apt update
+# apt install nfs-common
 # cd / 
 # cd mnt
 # markdir diskname (diskname是你想使用的映射盘名字)
