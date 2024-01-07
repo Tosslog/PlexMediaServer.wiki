@@ -208,7 +208,7 @@ intel-gpu-top: Intel Alderlake_n (Gen12) @ /dev/dri/card1 -    0/   0 MHz; 100% 
 # apt update && apt install nfs-common -y
 ```
 - 创建挂载路径
-- 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 /mnt/"xxx xxx"/xxx
+- 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 "/mnt/xxx xxx/xxx"
 ```
 # mkdir /mnt/diskname (diskname是你想使用的映射盘名字)
 ```
@@ -233,6 +233,18 @@ tmpfs                                         5.0M     0  5.0M    0% /run/lock
 tmpfs                                         392M     0  392M    0% /run/user/1000
 192.168.2.100:/volume1/Media/电影/单片电影/s   11T   11T  449G   96% /mnt/test
 ```
+
+- 自动挂载NFS 远程路径 脚本与配置
+- 自动挂载使用我自己写的工具来实现
+```
+测试稳定后会上传在这里
+```
+- 配置
+
+在配置方面你需要写一个yaml的配置文件，这配置文件内包含 IP 远程路径和本地路径。
+
+这将以组的模式来写 他可以是一个也可以是多个，同时他也可以有多个 yaml 方便区分你挂载的服务器
+
 
 # 目前遇到的问题
 ## 服务器开机启动PMS 无法加载核显驱动 
