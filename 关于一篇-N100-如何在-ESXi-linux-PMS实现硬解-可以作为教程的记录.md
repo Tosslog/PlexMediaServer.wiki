@@ -81,10 +81,21 @@ crw-rw---- 1 root render 226, 129  1月 6日 14:14 renderD129
 ```
 # vim /etc/default/grub
 ```
-- 在最后一行输入下面内容
+先按 i 进入编辑模式，然后找到并修改  为：
+# GRUB_CMDLINE_LINUX_DEFAULT="quiet" 把原先的这行注释掉在下面新建一行
+GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on i915.enable_guc=7 quiet"
 ```
-GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on i915.enable_guc=3 quiet"
+i915.enable_guc=0：禁用GuC和HuC。
+i915.enable_guc=1：启用GuC提交和电源管理1。
+i915.enable_guc=2：只启用HuC认证1。
+i915.enable_guc=3：启用GuC和HuC。
+i915.enable_guc=4：未找到相关信息。
+i915.enable_guc=5：未找到相关信息。
+i915.enable_guc=6：未找到相关信息。
+i915.enable_guc=7：启用GuC和HuC2。
+这些参数默认情况下不启用，除非在Intel gen12+平台在内核中
 ```
+
 - 重启虚拟机
 ```
 systemctl reboot
@@ -157,6 +168,33 @@ intel-gpu-top: Intel Alderlake_n (Gen12) @ /dev/dri/card1 -    0/   0 MHz; 100% 
 
 键入“N”继续安装，因为您不想替换导入的存储库列表。这是因为正确的 GPG 签名密钥已经到位。
 ```
+```
+PlexMediaServer install: Pre-installation Validation.
+PlexMediaServer install: Pre-installation Validation complete.
+正在解压 plexmediaserver (1.32.8.7639-fb6452ebf) ...
+正在设置 plexmediaserver (1.32.8.7639-fb6452ebf) ...
+PlexMediaServer install: PlexMediaServer-1.32.8.7639-fb6452ebf - Installation starting.
+PlexMediaServer install: 
+PlexMediaServer install: Now installing based on:
+PlexMediaServer install:   Installation Type:   New
+PlexMediaServer install:   Process Control:     systemd
+PlexMediaServer install:   Plex User:           plex
+PlexMediaServer install:   Plex Group:          plex
+PlexMediaServer install:   Video Group:         render
+PlexMediaServer install:   Metadata Dir:        /var/lib/plexmediaserver/Library/Application Support
+PlexMediaServer install:   Temp Directory:      /tmp 
+PlexMediaServer install:   Lang Encoding:       en_US.UTF-8
+PlexMediaServer install:   Processor:           Intel(R) N100
+PlexMediaServer install:   Intel i915 Hardware: Found
+PlexMediaServer install:   Nvidia GPU card:     Not Found
+PlexMediaServer install:  
+PlexMediaServer install: Completing final configuration.
+Created symlink /etc/systemd/system/multi-user.target.wants/plexmediaserver.service → /lib/systemd/system/plexmediaserver.s
+PlexMediaServer install: PlexMediaServer-1.32.8.7639-fb6452ebf - Installation successful.  Errors: 0, Warnings: 0
+正在处理用于 mailcap (3.70+nmu1) 的触发器 ...
+```
+- 安装结束后 显示的 Intel i915 Hardware: Found 就是之前配置 i915.enable_guc=7 与它协作的配置
+
 
 - 如果服务未处于活动状态，请使用以下命令启动 Plex Media Server：
 ```
