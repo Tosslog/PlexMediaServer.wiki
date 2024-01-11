@@ -245,7 +245,7 @@ PlexMediaServer install: PlexMediaServer-1.32.8.7639-fb6452ebf - Installation su
 ## Part 4 Debian12 挂载群晖 NFS 路径
 - 安装nfs
 ```
-# apt update && apt install nfs-common -y
+# apt update && apt install nfs-common nfs-kernel-server rpcbind -y
 ```
 - 创建挂载路径
 - 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 "/mnt/xxx xxx/xxx"
