@@ -81,7 +81,7 @@ crw-rw---- 1 root render 226, 129  1月 6日 14:14 renderD129
 ```
 # vim /etc/default/grub
 ```
-先按 i 进入编辑模式，然后找到并修改  为：
+```
 # GRUB_CMDLINE_LINUX_DEFAULT="quiet" 把原先的这行注释掉在下面新建一行
 GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on i915.enable_guc=7 quiet"
 ```
