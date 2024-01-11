@@ -85,6 +85,8 @@ crw-rw---- 1 root render 226, 129  1月 6日 14:14 renderD129
 # GRUB_CMDLINE_LINUX_DEFAULT="quiet" 把原先的这行注释掉在下面新建一行
 GRUB_CMDLINE_LINUX_DEFAULT="intel_iommu=on i915.enable_guc=7 quiet"
 ```
+
+```
 i915.enable_guc=0：禁用GuC和HuC。
 i915.enable_guc=1：启用GuC提交和电源管理1。
 i915.enable_guc=2：只启用HuC认证1。
