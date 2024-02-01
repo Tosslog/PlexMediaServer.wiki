@@ -248,17 +248,100 @@ PlexMediaServer install: PlexMediaServer-1.32.8.7639-fb6452ebf - Installation su
 # apt update && apt install nfs-common -y
 ```
 - 创建挂载路径
-- 目录中有空格，尽量不要这样做，非要用空格需要加英文双引号""如 "/mnt/xxx xxx/xxx"
+- 目录中不要出现中文 空格 与特殊字符
 ```
 # mkdir /mnt/diskname (diskname是你想使用的映射盘名字)
 ```
-- 挂载硬盘
+- 开机自动挂载硬盘
 ```
-# mount -t nfs 192.168.x.x:/volume1/Media/电影/单片电影/s /mnt/diskname
+# vim /etc/fstab
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/nvme0n1p2 during installation
+UUID=9c468a8e-ab4d-472f-a19b-6e77aefe2570 /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/nvme0n1p1 during installation
+UUID=8826-2047  /boot/efi       vfat    umask=0077      0       1
+# swap was on /dev/nvme0n1p3 during installation
+UUID=38347ab5-c8e0-4453-8cf8-7d9537e11e70 none            swap    sw              0       0
 
-Created symlink /run/systemd/system/remote-fs.target.wants/rpc-statd.service → /lib/systemd/system/rpc-statd.service.
+
+# Plex Media Server Mount Synology NFS v4.1 32k
+#        Synology NFS Path               Local Path    类型 只读,异步,软连接,无锁,等待网络 default default        
+192.168.2.85:/volume3/Disk-ZDH39B6K /mnt/Disk-ZDH39B6K nfs ro,async,soft,nolock,_netdev 0 0
+192.168.2.85:/volume4/Disk-ZDH3D8W4 /mnt/Disk-ZDH3D8W4 nfs ro,async,soft,nolock,_netdev 0 0
+192.168.2.85:/volume5/Disk-ZDH39755 /mnt/Disk-ZDH39755 nfs ro,async,soft,nolock,_netdev 0 0
 ```
-- /volume1/Media/xxx 是群晖的路径 具体可以在群晖中你想要共享的文件夹右键属性可以看到
+-部分机器开机可能会出现没有自动挂载情况的使用下面脚本
+有两个脚本 分别为 install.sh amount.sh 两个文件都放在 根目录下的 amount路径下即 /amount/install.sh /amount/amount.sh
+- install.sh
+```
+#!/bin/bash
+
+# 创建服务文件
+cat << EOF > /etc/systemd/system/amount.service
+[Unit]
+Description=Check Network Connectivity
+
+[Service]
+# 脚本路径
+ExecStart=/amount/amount.sh 
+# 开机启动
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 重新加载 systemd，使其读取新的服务文件
+systemctl daemon-reload
+
+# 启动服务
+systemctl start amount
+
+# 设置服务在开机时自动启动
+systemctl enable amount
+
+```
+- amount.sh
+```
+#!/bin/bash
+# 检测网络链接畅通
+function network() {
+    # 目标 IP
+    local target=192.168.2.85
+    # ping 命令检测网络
+    if ping -c 1 ${target} &> /dev/null
+    then
+        # 网络畅通
+        return 1
+    else
+        # 网络不畅通
+        return 0
+    fi
+}
+
+# 循环检测网络，直到网络畅通
+while true; do
+    network
+    if [ $? -eq 1 ];then
+        echo "网络畅通，开始执行 mount -a 命令"
+        sudo mount -a
+        exit 0
+    else
+        echo "网络不畅通，继续检测..."
+        sleep 5
+    fi
+done
+```
+
 - 查看挂载结果
 ```
 # df -h
@@ -273,21 +356,67 @@ tmpfs                                         5.0M     0  5.0M    0% /run/lock
 tmpfs                                         392M     0  392M    0% /run/user/1000
 192.168.2.100:/volume1/Media/电影/单片电影/s   11T   11T  449G   96% /mnt/test
 ```
-
-- 自动挂载NFS 远程路径 脚本与配置
-- 自动挂载使用我自己写的工具来实现
+- 查看plex 目录 占用空间脚本
 ```
-测试稳定后会上传在这里
+#!/bin/sh
+echo "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+echo ""
+echo "Plex Media Server"
+du -sh /var/lib/plexmediaserver
+
+echo ""
+echo "Media：这个目录用于存储用户的媒体文件，如电影、电视节目和音乐等"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Media"
+
+echo ""
+echo "Cache ：此目录用于存储临时数据，例如缩略图和元数据"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Cache"
+
+echo ""
+echo "Metadata ：这个目录用于存储媒体文件的元数据，如电影的剧情简介、演员列表和封面图片等"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Metadata"
+
+echo ""
+echo "Crash Reports：如果 Plex Media Server 崩溃，相关的崩溃报告将会保存在这个目录中"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Crash Reports"
+
+echo ""
+echo "Drivers：这个目录包含了 Plex Media Server 运行所需的驱动程序"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Drivers"
+
+echo ""
+echo "Plug-in Support：这个目录用于存储和管理 Plex 的插件数据"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Plug-in Support"
+
+echo ""
+echo "Scanners：这个目录包含了 Plex 用于扫描媒体内容的工具"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Scanners"
+
+echo ""
+echo "Updates：这个目录用于存储 Plex Media Server 的更新文件"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Updates"
+
+echo ""
+echo "Codecs：这个目录包含了 Plex 用于解码媒体文件的编解码器"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Codecs"
+
+echo ""
+echo "Diagnostics：这个目录用于存储诊断信息，以帮助解决 Plex Media Server 的问题"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Diagnostics"
+
+echo  ""
+echo "Logs：这个目录用于存储 Plex Media Server 的日志文件，这些文件记录了 Plex 的运行情况和可能的错误。"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Logs"
+
+echo ""
+echo "Plug-ins：这个目录用于存储 Plex 的插件文件"
+du -sh "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Plug-ins"
+echo ""
+echo "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
 ```
-- 配置
-
-在配置方面你需要写一个yaml的配置文件，这配置文件内包含 IP 远程路径和本地路径。
-
-这将以组的模式来写 他可以是一个也可以是多个，同时他也可以有多个 yaml 方便区分你挂载的服务器
-
 
 # 目前遇到的问题
-## 服务器开机启动PMS 无法加载核显驱动 
+## 虚拟机的用户可能会遇到服务器开机启动PMS 无法加载核显驱动 
 - 问题分析：可能是因为启动主机时在核显驱动未加载完成PMS服务已经开始启动导致没有识别到核显驱动。
 ### 解决方案一：重启PMS服务
 ```
