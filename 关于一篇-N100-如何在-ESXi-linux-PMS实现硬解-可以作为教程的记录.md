@@ -279,6 +279,12 @@ UUID=38347ab5-c8e0-4453-8cf8-7d9537e11e70 none            swap    sw            
 192.168.2.85:/volume4/Disk-ZDH3D8W4 /mnt/Disk-ZDH3D8W4 nfs ro,async,soft,nolock,_netdev 0 0
 192.168.2.85:/volume5/Disk-ZDH39755 /mnt/Disk-ZDH39755 nfs ro,async,soft,nolock,_netdev 0 0
 ```
+- 执行fstab配置 进行挂载，如生产中添加挂载目录也是同样的操作
+```
+# su
+# systemctl daemon-reload
+# mount -a
+```
 -部分机器开机可能会出现没有自动挂载情况的使用下面脚本
 有两个脚本 分别为 install.sh amount.sh 两个文件都放在 根目录下的 amount路径下即 /amount/install.sh /amount/amount.sh
 - install.sh
