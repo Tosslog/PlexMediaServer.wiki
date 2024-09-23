@@ -12,4 +12,13 @@
 - **mpm.plex.tv**: 媒体管理和处理服务。
 - **meta.plex.tv**: 综合元数据服务。
 - **metadata.provider.plex.bz**: 用于元数据提供。
-- **plex.bz**: 可能用于其他服务或子域名
+- **plex.direct**: 这是Plex用来实现安全连接的域名。通过这个域名，Plex可以确保你在不同网络环境下（如本地网络和远程访问）都能安全地连接到你的Plex服务器
+
+***
+
+这些是Plex的DNS服务器，用于解析和管理plex.direct域名的请求。这些DNS服务器帮助将你的请求路由到正确的Plex服务器，从而确保连接的稳定性和安全性
+
+- **ns-plexdirect.plex.tv**
+- **ns2-plexdirect.plex.bz**
+- **ns1-plexdirect.plex.tv**
+- **ns1-plexdirect.plex.bz**
