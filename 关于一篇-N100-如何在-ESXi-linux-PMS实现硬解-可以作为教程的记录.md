@@ -239,9 +239,6 @@ PlexMediaServer install: PlexMediaServer-1.32.8.7639-fb6452ebf - Installation su
 ## Part 3.2 配置群晖 NFS 文件夹权限与角色映射
 ![](https://github.com/Tosslog/PlexMediaServer/blob/main/img/wiki/%E5%85%B3%E4%BA%8E%E4%B8%80%E7%AF%87%20N100%20%E5%A6%82%E4%BD%95%E5%9C%A8%20ESXi+linux+PMS%E5%AE%9E%E7%8E%B0%E7%A1%AC%E8%A7%A3%20%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E6%95%99%E7%A8%8B%E7%9A%84%E8%AE%B0%E5%BD%95/P3.1-%E7%BE%A4%E6%99%96-NFS%E6%9C%8D%E5%8A%A1%E9%85%8D%E7%BD%AE-2.png?raw=true)
 
-参考文献:[http://www.taodudu.cc/news/show-1036478.html?action=onClick](http://www.taodudu.cc/news/show-1036478.html?action=onClick)
-
-
 ## Part 4 Debian12 挂载群晖 NFS 路径
 - 安装nfs
 ```
