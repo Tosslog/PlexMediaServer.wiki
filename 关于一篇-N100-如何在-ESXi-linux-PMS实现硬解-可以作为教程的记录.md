@@ -108,6 +108,9 @@ systemctl reboot
 # apt-get update && apt install xserver-xorg-video-intel -y
 # apt-get update && apt install mesa-utils -y
 # apt-get update && apt install libdrm-intel1 -y
+# apt-get update && apt install intel-media-va-driver-non-free
+# apt update && sudo apt install ffmpeg vainfo intel-gpu-tools -y
+
 ```
 
 ### 检查GPU运行状态
