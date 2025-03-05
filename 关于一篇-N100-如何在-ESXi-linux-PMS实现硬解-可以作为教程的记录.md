@@ -103,6 +103,13 @@ i915.enable_guc=7：启用GuC和HuC2。
 systemctl reboot
 ```
 
+### 安装核显驱动和依赖
+```
+# apt-get update && apt install xserver-xorg-video-intel -y
+# apt-get update && apt install mesa-utils -y
+# apt-get update && apt install libdrm-intel1 -y
+```
+
 ### 检查GPU运行状态
 - 安装工具 运行脚本后 至少要看到下列内容 否则基本安装不成功
 ```
