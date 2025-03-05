@@ -108,9 +108,12 @@ systemctl reboot
 # apt-get update && apt install xserver-xorg-video-intel -y
 # apt-get update && apt install mesa-utils -y
 # apt-get update && apt install libdrm-intel1 -y
+```
+### 解码依赖通常用于 Plex-HTPC for Linux
+```
 # apt-get update && apt install intel-media-va-driver-non-free
 # apt update && sudo apt install ffmpeg vainfo intel-gpu-tools -y
-
+# apt install -t bookworm-backports mesa-va-drivers mesa-vdpau-drivers libgl1-mesa-dri
 ```
 
 ### 检查GPU运行状态
