@@ -103,7 +103,7 @@ i915.enable_guc=7：启用GuC和HuC2。
 systemctl reboot
 ```
 
-### 安装核显驱动和依赖
+### 安装核显驱动和依赖 用于PMS服务端与HTPC客户端
 ```
 # apt-get update && apt install xserver-xorg-video-intel -y
 # apt-get update && apt install mesa-utils -y
